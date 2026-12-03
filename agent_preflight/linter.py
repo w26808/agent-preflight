@@ -67,10 +67,13 @@ def load(paths: Iterable[Path], root: Optional[Path] = None) -> List[SourceFile]
         if size > MAX_BYTES:
             raise LintError("file is larger than 2 MiB: " + str(path))
         raw = path.read_bytes().decode("utf-8", errors="replace")
+        # Report paths with forward slashes everywhere. Windows would
+        # otherwise produce "docs\\AGENTS.md", which breaks GitHub Actions
+        # file annotations and Markdown links built from the path.
         try:
-            display = str(path.resolve().relative_to(base.resolve()))
+            display = path.resolve().relative_to(base.resolve()).as_posix()
         except ValueError:
-            display = str(path)
+            display = path.as_posix()
         sources.append(
             SourceFile(path=path.resolve(), display=display, lines=raw.splitlines())
         )

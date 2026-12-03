@@ -40,7 +40,8 @@ README or a broken relative link in the docs is a build failure.
 
 - Standard library only. Adding a runtime dependency needs a good reason in the
   pull request description.
-- Python 3.8 compatible syntax: no walrus in comprehensions, no `match`.
+- Python 3.9 compatible syntax: no `match`, no PEP 604 `X | Y` annotations
+  at runtime.
 - Every new rule ships with a positive test and a test proving it stays quiet
   inside a fenced code block.
 - Docstrings are one line, imperative, and say what the function guarantees.

@@ -57,6 +57,16 @@ def test_load_uses_relative_display_path(write_tree):
     assert sources[0].display == "docs/AGENTS.md"
 
 
+def test_display_path_always_uses_forward_slashes(write_tree):
+    # Windows separates path components with a backslash. GitHub Actions file
+    # annotations and Markdown links both require forward slashes, so the
+    # reported path must not depend on the host platform.
+    root = write_tree({"a/b/c/AGENTS.md": "# A\n"})
+    sources = load([root / "a" / "b" / "c" / "AGENTS.md"], root=root)
+    assert sources[0].display == "a/b/c/AGENTS.md"
+    assert "\\" not in sources[0].display
+
+
 def test_load_decodes_invalid_utf8(tmp_path):
     target = tmp_path / "AGENTS.md"
     target.write_bytes(b"# A\n\xff\xfe broken\n")
