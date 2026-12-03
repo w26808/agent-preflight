@@ -1,6 +1,6 @@
 # agent-preflight
 
-[![CI](https://github.com/your-name/agent-preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/your-name/agent-preflight/actions/workflows/ci.yml)
+[![CI](https://github.com/w26808/agent-preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/w26808/agent-preflight/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -104,7 +104,7 @@ jobs:
 ```yaml
 # .pre-commit-config.yaml
 repos:
-  - repo: https://github.com/your-name/agent-preflight
+  - repo: https://github.com/w26808/agent-preflight
     rev: v0.1.0
     hooks:
       - id: agent-preflight

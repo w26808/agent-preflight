@@ -33,8 +33,8 @@ dependencies = []
 dev = ["pytest>=7", "pytest-cov>=4", "flake8>=7"]
 
 [project.urls]
-Homepage = "https://github.com/your-name/agent-preflight"
-Issues = "https://github.com/your-name/agent-preflight/issues"
+Homepage = "https://github.com/w26808/agent-preflight"
+Issues = "https://github.com/w26808/agent-preflight/issues"
 
 [project.scripts]
 agent-preflight = "agent_preflight.cli:main"

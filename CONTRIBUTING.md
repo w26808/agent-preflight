@@ -6,7 +6,7 @@ a first contribution can land in an afternoon.
 ## Quick start
 
 ```bash
-git clone https://github.com/your-name/agent-preflight.git
+git clone https://github.com/w26808/agent-preflight.git
 cd agent-preflight
 python -m pip install -e ".[dev]"
 python -m pytest

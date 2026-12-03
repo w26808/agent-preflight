@@ -18,7 +18,7 @@ the same steps by hand, plus the parts you must still do in the browser.
 
 ```bash
 cd agent-preflight
-grep -rl "your-name" . --exclude-dir=.git
+grep -rl "w26808" . --exclude-dir=.git
 # edit each hit: pyproject.toml, README.md, CHANGELOG.md, CONTRIBUTING.md
 ```
 

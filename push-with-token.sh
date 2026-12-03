@@ -36,8 +36,12 @@ LOGIN=$(curl -fsS -H "Authorization: Bearer $TOKEN" \
         https://api.github.com/user | python3 -c "import json,sys; print(json.load(sys.stdin)['login'])")
 echo "    authenticated as: $LOGIN"
 
-echo "==> replacing 'your-name' with '$USER'"
+echo "==> replacing the username placeholder"
+# Skip this script: bash reads it while running, so rewriting it mid-flight
+# would corrupt the shell's own state. The placeholder only appears here as
+# documentation anyway.
 grep -rl "your-name" . --exclude-dir=.git --exclude-dir=.pytest_cache 2>/dev/null \
+    | grep -v "^./push-with-token.sh$" \
     | while read -r file; do
         sed -i "s|your-name|$USER|g" "$file"
         echo "    $file"
@@ -56,16 +60,37 @@ STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
     -H "Authorization: Bearer $TOKEN" \
     -H "Accept: application/vnd.github+json" \
     "https://api.github.com/repos/$LOGIN/$REPO")
-if [ "$STATUS" = "404" ]; then
-    curl -fsS -X POST \
+if [ "$STATUS" = "200" ]; then
+    echo "    $LOGIN/$REPO already exists"
+else
+    CREATE=$(curl -s -w "\n%{http_code}" -X POST \
         -H "Authorization: Bearer $TOKEN" \
         -H "Accept: application/vnd.github+json" \
         https://api.github.com/user/repos \
-        -d "{\"name\":\"$REPO\",\"description\":\"Preflight checks for AI agent instruction files (AGENTS.md, CLAUDE.md, .cursorrules)\",\"private\":false}" \
-        > /dev/null
-    echo "    created $LOGIN/$REPO"
-else
-    echo "    $LOGIN/$REPO already exists"
+        -d "{\"name\":\"$REPO\",\"description\":\"Preflight checks for AI agent instruction files (AGENTS.md, CLAUDE.md, .cursorrules)\",\"private\":false}")
+    CODE=$(printf '%s' "$CREATE" | tail -n1)
+    if [ "$CODE" = "201" ]; then
+        echo "    created $LOGIN/$REPO"
+    else
+        cat >&2 <<EOF
+    could not create the repository (HTTP $CODE).
+
+    The token is valid but its scopes are too narrow. For a fine-grained
+    token, edit it at https://github.com/settings/personal-access-tokens
+    and grant BOTH of:
+
+        Repository permissions -> Contents: Read and write
+        Repository permissions -> Administration: Read and write
+        (or simply use a classic token with the "repo" scope)
+
+    Then create the empty public repository in the browser:
+
+        https://github.com/new  ->  name: $REPO  ->  Public  ->  Create
+
+    and re-run this script with the same token.
+EOF
+        exit 1
+    fi
 fi
 
 echo "==> committing metadata change"

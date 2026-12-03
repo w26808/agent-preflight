@@ -4,7 +4,7 @@
 #   ./publish.sh <github-username>
 #
 # Does three things:
-#   1. replaces the "your-name" placeholder everywhere,
+#   1. replaces the "w26808" placeholder everywhere,
 #   2. creates the repository with gh (or explains how to do it by hand),
 #   3. pushes main and tags v0.1.0.
 
@@ -43,14 +43,14 @@ if ! "$GH_BIN" auth status >/dev/null 2>&1; then
 fi
 "$GH_BIN" auth status
 
-echo "==> replacing 'your-name' with '$USER'"
-grep -rl "your-name" . --exclude-dir=.git --exclude-dir=.pytest_cache 2>/dev/null \
+echo "==> replacing 'w26808' with '$USER'"
+grep -rl "w26808" . --exclude-dir=.git --exclude-dir=.pytest_cache 2>/dev/null \
     | while read -r file; do
-        sed -i "s|your-name|$USER|g" "$file"
+        sed -i "s|w26808|$USER|g" "$file"
         echo "    $file"
     done
-if grep -rq "your-name" . --exclude-dir=.git --exclude-dir=.pytest_cache 2>/dev/null; then
-    echo "    warning: 'your-name' still appears somewhere" >&2
+if grep -rq "w26808" . --exclude-dir=.git --exclude-dir=.pytest_cache 2>/dev/null; then
+    echo "    warning: 'w26808' still appears somewhere" >&2
 fi
 
 echo "==> git identity"
