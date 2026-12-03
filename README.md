@@ -1,7 +1,7 @@
 # agent-preflight
 
 [![CI](https://github.com/w26808/agent-preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/w26808/agent-preflight/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **Lint the instruction files that steer your AI coding agents.**
@@ -12,7 +12,7 @@ a script gets renamed, a link rots, a `TODO` ships to production, a template
 placeholder is never filled in. `agent-preflight` catches that in CI the same
 way you already check code.
 
-- **Zero runtime dependencies.** Pure Python 3.9+, nothing to audit.
+- **Zero runtime dependencies.** Pure Python 3.10+, nothing to audit.
 - **11 rules** for links, structure, staleness and portability.
 - **Fast** -- plain line scanning, no Markdown parser, no network.
 - **Friendly output** -- text for humans, Markdown for PR comments, JSON for
