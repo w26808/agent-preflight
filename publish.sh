@@ -9,13 +9,17 @@
 #   3. pushes main and tags v0.1.0.
 
 set -euo pipefail
-cd "$(dirname "$0")/.."
+# Stay in the repository root; publish.sh sits next to pyproject.toml.
+cd "$(dirname "$0")"
 
 # gh may live in ../tools/bin when the machine's home directory is read-only
 # and nothing can be installed system-wide.
 GH_BIN="$(command -v gh || true)"
 if [ -z "$GH_BIN" ] && [ -x "../tools/bin/gh" ]; then
     GH_BIN="$(cd ../tools/bin && pwd)/gh"
+fi
+if [ -z "$GH_BIN" ]; then
+    GH_BIN=/usr/bin/gh
 fi
 
 if [ $# -lt 1 ]; then
@@ -29,6 +33,7 @@ if [ -z "$GH_BIN" ]; then
     exit 1
 fi
 export GH_CONFIG_DIR="${GH_CONFIG_DIR:-$PWD/../tools/.gh}"
+[ -d "$GH_CONFIG_DIR" ] || GH_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/gh"
 
 echo "==> checking gh auth"
 if ! "$GH_BIN" auth status >/dev/null 2>&1; then
