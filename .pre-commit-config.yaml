@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: agent-preflight
+        name: agent-preflight
+        entry: python -m agent_preflight.cli --fail-on warning
+        language: system
+        pass_filenames: false
+        files: \.(md|mdc)$

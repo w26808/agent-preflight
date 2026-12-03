@@ -1,0 +1,9 @@
+# Pre-commit hook definition.
+# https://pre-commit.com/#pre-commit-configyaml---hooks
+- id: agent-preflight
+  name: agent-preflight
+  description: Check AI agent instruction files for broken links and stale notes.
+  entry: agent-preflight
+  language: python
+  types: [markdown]
+  pass_filenames: true
